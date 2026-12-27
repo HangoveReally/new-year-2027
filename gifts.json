@@ -86,7 +86,7 @@
         {
           "id": "cosmetics",
           "name": "Косметика / уход",
-          "checked": true,
+          "checked": false,
           "optional": false
         }
       ]
