@@ -12,9 +12,9 @@
     "orange": true,
     "mozzarella": true,
     "creamcheese": true,
+    "butter": false,
     "milk": false,
     "sparkling0": false,
-    "sparkling": false,
-    "butter": true
+    "sparkling": false
   }
 }
