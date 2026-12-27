@@ -2,6 +2,7 @@
   "version": 1,
   "checked": {
     "sparkling0": false,
-    "sparkling": false
+    "sparkling": false,
+    "potato": true
   }
 }
