@@ -16,8 +16,9 @@
     "butter": true,
     "milk": false,
     "mayo": true,
+    "spices": true,
     "sparkling0": false,
     "sparkling": false,
-    "spices": true
+    "skewers": true
   }
 }
