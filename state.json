@@ -4,6 +4,7 @@
     "shrimp": true,
     "fish": true,
     "duck": true,
+    "caviar": false,
     "potato": false,
     "apple": true,
     "eggplant": false,
@@ -12,6 +13,6 @@
     "milk": false,
     "sparkling0": false,
     "sparkling": false,
-    "caviar": false
+    "creamcheese": true
   }
 }
