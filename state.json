@@ -1,8 +1,8 @@
 {
   "version": 1,
   "checked": {
-    "potato": true,
-    "apple": true,
+    "potato": false,
+    "apple": false,
     "eggplant": false,
     "milk": false,
     "sparkling0": false,
