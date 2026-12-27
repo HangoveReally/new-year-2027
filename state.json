@@ -5,9 +5,9 @@
     "apple": true,
     "eggplant": false,
     "garlic": true,
+    "orange": true,
     "milk": false,
     "sparkling0": false,
-    "sparkling": false,
-    "orange": true
+    "sparkling": false
   }
 }
