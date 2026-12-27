@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "groups": [
+    {"id":"grandma-k","name":"Бабушка Кристины","items":[{"id":"star-stand","name":"Подставка-звёздочка","checked":true},{"id":"board","name":"Разделочная доска","checked":true},{"id":"tea-star","name":"Чай в звёздочке","checked":true}]},
+    {"id":"grandma-good","name":"Моя бабушка (добрая)","items":[{"id":"containers","name":"Стеклянные контейнеры","checked":true},{"id":"tree-stand","name":"Подставка-ёлочка","checked":true},{"id":"tea-star","name":"Чай в звёздочке","checked":true}]},
+    {"id":"grandma-grumpy","name":"Бабушка (злюшка)","items":[{"id":"diffuser","name":"Аромадиффузор","checked":true},{"id":"tea-square","name":"Чай в квадратной коробке","checked":true},{"id":"towel","name":"Полотенце","checked":false,"optional":true}]},
+    {"id":"mom","name":"Мама","items":[{"id":"tray","name":"Новогодний противень","checked":true},{"id":"cosmetics","name":"Косметика / уход","checked":false}]},
+    {"id":"brother","name":"Брат и его возлюбленная","items":[{"id":"mugs","name":"Парные кружки","checked":true},{"id":"nutella","name":"Новогодняя Nutella","checked":true},{"id":"asian-box","name":"Бокс с азиатскими снеками и напитками","checked":false}]},
+    {"id":"dad","name":"Папа","items":[{"id":"ozon","name":"Сертификат Ozon — 2 500 ₽","checked":false}]},
+    {"id":"dad-k","name":"Папа Кристины","items":[{"id":"ozon","name":"Сертификат Ozon — 2 500 ₽","checked":false}]},
+    {"id":"mom-k","name":"Мама Кристины","items":[{"id":"unselected","name":"Подарок не выбран","checked":false}]},
+    {"id":"grandpa-k","name":"Дедушка Кристины","items":[{"id":"unselected","name":"Подарок не выбран","checked":false}]}
+  ]
+}
