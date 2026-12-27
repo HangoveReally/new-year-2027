@@ -1,6 +1,7 @@
 {
   "version": 1,
   "checked": {
+    "shrimp": true,
     "potato": false,
     "apple": true,
     "eggplant": false,
@@ -9,6 +10,6 @@
     "milk": false,
     "sparkling0": false,
     "sparkling": false,
-    "shrimp": true
+    "duck": true
   }
 }
