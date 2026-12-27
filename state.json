@@ -15,8 +15,9 @@
     "creamcheese": true,
     "butter": true,
     "milk": false,
+    "mayo": true,
     "sparkling0": false,
     "sparkling": false,
-    "mayo": true
+    "spices": true
   }
 }
