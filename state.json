@@ -4,8 +4,8 @@
     "potato": false,
     "apple": false,
     "eggplant": false,
+    "milk": false,
     "sparkling0": false,
-    "sparkling": false,
-    "milk": true
+    "sparkling": false
   }
 }
