@@ -3,24 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5f4ee">
+<meta name="theme-color" content="#fff8ed">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none';">
 <title>Новогодний стол · 2027</title>
 <style>
-:root{--bg:#f5f4ee;--paper:#fffefa;--ink:#24382e;--muted:#6d766b;--green:#316448;--dark:#234b36;--line:#dedfd5;--soft:#e6eee5;--red:#97524b;--warn:#946829;--radius:17px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:3px solid #6f9c79;outline-offset:3px}button:disabled{opacity:.55;cursor:wait}a{color:var(--green)}.shell{width:min(100%,800px);margin:auto;padding:26px 18px 62px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.date{font-size:13px;font-weight:650;color:var(--red);margin:0 0 5px}h1{font-size:clamp(28px,6.8vw,42px);line-height:1.04;letter-spacing:-.055em;font-weight:750;margin:0 0 8px}p{margin:0}.subtitle{color:var(--muted);font-size:14px}.sync-btn{display:flex;gap:7px;align-items:center;border:1px solid var(--line);border-radius:100px;background:var(--paper);padding:9px 12px;font-size:12px;white-space:nowrap;min-height:40px}.dot{width:7px;height:7px;border-radius:50%;background:#a6a69a;flex:none}.dot.online{background:var(--green)}.dot.pending{background:#d59c37}.dot.error{background:var(--red)}.progress-card{margin:22px 0 17px;padding:17px 18px;background:var(--dark);color:white;border-radius:var(--radius)}.progress-top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.progress-numbers{font-size:29px;font-weight:750;line-height:1.15;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.progress-numbers small{font-size:16px;font-weight:500;opacity:.72}.progress-caption{font-size:12px;color:#d4e4d7}.progress-remaining{font-size:13px;white-space:nowrap;color:#e1eee3}.track{height:6px;border-radius:10px;background:#ffffff25;margin-top:12px;overflow:hidden}.track span{display:block;width:0;height:100%;border-radius:10px;background:#add0a6;transition:width .18s ease}.tabs-area{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 0 10px}.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;padding:4px;background:#eaeae2;gap:4px}.tab{border:0;background:transparent;font-weight:650;border-radius:8px;min-height:43px;color:var(--muted)}.tab[aria-selected="true"]{background:var(--paper);color:var(--dark);box-shadow:0 1px 5px #1f312114}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 13px}.toolbar h2{font-size:18px;letter-spacing:-.025em;margin:0;font-weight:700}.filter{border:0;background:transparent;padding:7px 0 7px 10px;color:var(--green);font-size:13px;font-weight:650;min-height:36px}.filter[aria-pressed="true"]{color:var(--red)}.section{margin:20px 0 10px}.section h3{margin:0 0 9px;font-size:12px;letter-spacing:.07em;color:var(--muted);text-transform:uppercase;font-weight:750}.cards{display:grid;grid-template-columns:1fr;gap:9px}.dish,.shopping{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.dish-head{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;background:none;text-align:left;padding:15px 16px;min-height:77px}.dish-head-copy{min-width:0}.dish-title{font-size:16px;line-height:1.28;font-weight:720;letter-spacing:-.02em;display:block}.dish-sub{display:block;color:var(--muted);font-size:12px;margin-top:4px}.dish-end{display:flex;align-items:center;gap:8px;flex-shrink:0}.count{font-size:12px;font-weight:700;min-width:38px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}.complete .count{color:var(--green)}.chevron{width:13px;height:13px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-3px);margin:0 3px 0 0;transition:transform .15s}.dish-head[aria-expanded=true] .chevron{transform:rotate(225deg) translate(-2px,-2px)}.dish-body{border-top:1px solid var(--line);padding:0 15px 6px}.dish-body[hidden]{display:none}.check-row{display:flex;align-items:center;gap:12px;cursor:pointer;min-height:51px;border-bottom:1px solid #e8e8e1;padding:9px 0}.check-row:last-child{border:0}.check-row input{appearance:none;display:grid;place-content:center;flex:none;width:23px;height:23px;border:1.5px solid #aeb8a9;border-radius:7px;background:transparent;cursor:pointer;margin:0}.check-row input:checked{background:var(--green);border-color:var(--green)}.check-row input:checked:after{content:'';display:block;width:10px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg) translateY(-1px)}.check-row.checked .item-name{color:#8e978a;text-decoration:line-through}.check-row.checked .item-amount{color:#a1a89d}.item-text{flex:1;min-width:0}.item-name{font-weight:550;overflow-wrap:anywhere;line-height:1.35}.item-note{font-size:11px;color:var(--muted);margin-top:3px;display:block}.item-amount{font-size:12px;font-weight:650;color:var(--green);text-align:right;max-width:42%;flex-shrink:0;font-variant-numeric:tabular-nums}.note{font-size:12px;color:var(--muted);padding:9px 0 7px;line-height:1.5}.shopping{padding:0 15px}.empty{text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;color:var(--green);font-weight:650}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.footer{margin-top:27px;color:var(--muted);text-align:center;font-size:12px}.modal{color:var(--ink);border:1px solid var(--line);border-radius:19px;width:min(94vw,420px);max-height:90vh;background:var(--paper);padding:20px;margin:auto;box-shadow:0 20px 70px #11241944}.modal::backdrop{background:#182a2166}.modal h2{margin:0;font-size:23px;letter-spacing:-.04em}.modal .close{background:transparent;border:0;font-size:25px;line-height:1;padding:7px;color:var(--muted)}.modal-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.modal p{color:var(--muted);font-size:13px;margin:10px 0}.modal label{display:block;font-weight:650;font-size:13px;margin:16px 0 5px}.token{width:100%;padding:12px;border:1px solid #b5c3b4;border-radius:9px;background:#fff;color:var(--ink);font-size:16px}.primary,.secondary{width:100%;min-height:44px;padding:10px 12px;border-radius:9px;font-weight:650;margin-top:10px}.primary{background:var(--green);border:1px solid var(--green);color:white}.secondary{border:1px solid var(--line);background:var(--bg)}.modal-status{font-size:13px;margin:10px 0;color:var(--green)}.modal-status.error{color:var(--red)}.modal details{font-size:12px;color:var(--muted);margin-top:12px}.modal summary{cursor:pointer;color:var(--green);font-weight:650}.modal ol{padding-left:20px}.modal li{margin:4px 0}.modal code{font-size:11px;overflow-wrap:anywhere}.sync-alert{font-size:12px;color:var(--red);padding:0 2px 8px}.sync-alert:empty{display:none}.hidden{display:none!important}
-@media(min-width:650px){.shell{padding:42px 25px 65px}.cards{grid-template-columns:1fr 1fr;align-items:start}.section h3{margin-top:15px}.dish-head{min-height:86px}.progress-card{padding:19px 22px}.toolbar{margin-top:12px}.shopping{padding:0 20px}}
-@media(max-width:360px){.shell{padding-left:12px;padding-right:12px}.sync-btn{padding:8px}.item-amount{max-width:39%}.dish-head{padding:13px 12px}}
+:root {
+  --bg:#fff8ed; --paper:#fff; --ink:#15352b; --muted:#547165;
+  --green:#007a4d; --dark:#006340; --line:#e4eedf; --soft:#e6f7e9;
+  --red:#d73a37; --warn:#a75b08; --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:3px solid #ee9b40;outline-offset:3px}button:disabled{opacity:.55;cursor:wait}a{color:var(--green)}p{margin:0}
+.shell{width:min(100%,850px);margin:auto;padding:23px 16px 54px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:0 0 17px}
+h1{font-size:clamp(29px,6.6vw,43px);line-height:1.04;letter-spacing:-.05em;font-weight:800;margin:0 0 6px}
+.subtitle{color:var(--muted);font-size:13px;font-weight:550}
+.sync-btn{display:flex;gap:6px;align-items:center;border:1.5px solid #b1dbbf;border-radius:10px;background:#fff;padding:10px 11px;font-size:12px;font-weight:750;white-space:nowrap;min-height:43px;flex-shrink:0;color:var(--dark)}
+.dot{width:8px;height:8px;border-radius:50%;background:#dfa02a;flex:none}.dot.online{background:#10a45f}.dot.pending{background:#dfad35}.dot.error{background:var(--red)}
+.progress-card{margin:0 0 16px;padding:17px 19px 16px;background:#057b4e;color:white;border-radius:var(--radius);box-shadow:0 5px 0 #005d3a}
+.progress-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.progress-numbers{font-size:37px;font-weight:850;line-height:1.07;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.progress-numbers small{font-size:17px;font-weight:600;opacity:.86;letter-spacing:0}
+.progress-caption{font-size:13px;font-weight:650;color:#fff}.progress-remaining{font-size:13px;white-space:nowrap;color:#fff;font-weight:650;padding-bottom:3px}
+.track{height:8px;border-radius:8px;background:#ffffff30;margin-top:12px;overflow:hidden}.track span{display:block;width:0;height:100%;border-radius:8px;background:#ffca66;transition:width .18s ease}
+.tabs-area{position:sticky;top:0;z-index:3;background:var(--bg);padding:10px 0 8px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid #d5e7d0;border-radius:13px;padding:4px;background:#fff;gap:4px}
+.tab{border:0;background:transparent;font-size:16px;font-weight:750;border-radius:9px;min-height:45px;color:#42705c}
+.tab[aria-selected="true"]{background:var(--red);color:white;box-shadow:0 2px 0 #af2523}
+.toolbar{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:2px 0 5px}
+.filter{border:1px solid #b5dcb8;background:#fff;border-radius:30px;padding:7px 12px;color:var(--dark);font-size:13px;font-weight:700;min-height:35px}
+.filter[aria-pressed="true"]{background:#e2f5e4;border-color:#72bf8c}
+.section{margin:19px 0 12px}
+.section h3{margin:0 0 10px;font-size:18px;line-height:1.25;color:var(--dark);font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+.section h3:before{content:"";width:6px;height:23px;border-radius:5px;background:#ee9b40;flex:none}
+.section:nth-child(3n+2) h3:before{background:#e34c45}.section:nth-child(3n) h3:before{background:#13a063}
+.cards{display:grid;grid-template-columns:1fr;gap:10px}
+.dish,.shopping{background:var(--paper);border:1.5px solid #dceadd;border-radius:var(--radius);overflow:hidden}
+.dish{box-shadow:0 2px 0 #dceadd}
+.dish.complete{border-color:#95d5a5;box-shadow:0 2px 0 #95d5a5}
+.dish-head{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;background:none;text-align:left;padding:14px 15px;min-height:67px}
+.dish-head[aria-expanded=true]{background:#eaf8e9}
+.dish-head-copy{min-width:0}.dish-title{font-size:16px;line-height:1.3;font-weight:770;letter-spacing:-.015em;display:block}
+.dish-sub{display:block;color:#426b58;font-size:13px;margin-top:4px;font-weight:550}
+.dish-end{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.count{font-size:13px;font-weight:800;min-width:37px;text-align:right;font-variant-numeric:tabular-nums;color:#4e765e}
+.complete .count{color:var(--green)}.chevron{width:11px;height:11px;border:solid var(--green);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);margin:0 3px 0 0;transition:transform .15s}
+.dish-head[aria-expanded=true] .chevron{transform:rotate(225deg) translate(-2px,-2px)}
+.dish-body{border-top:1px solid #d7edda;padding:0 14px 4px}.dish-body[hidden]{display:none}
+.check-row{display:flex;align-items:center;gap:12px;cursor:pointer;min-height:54px;border-bottom:1px solid #e8f0e5;padding:10px 0}
+.check-row:last-child{border:0}
+.check-row input{appearance:none;display:grid;place-content:center;flex:none;width:25px;height:25px;border:1.75px solid #a7cbb0;border-radius:7px;background:#fff;cursor:pointer;margin:0}
+.check-row input:checked{background:var(--green);border-color:var(--green)}.check-row input:checked:after{content:'';display:block;width:11px;height:6px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translateY(-1px)}
+.check-row.checked .item-name{color:#829889;text-decoration:line-through}.check-row.checked .item-amount{color:#8e9e91}
+.item-text{flex:1;min-width:0}.item-name{font-weight:610;overflow-wrap:anywhere;line-height:1.35}
+.item-amount{font-size:13px;font-weight:720;color:var(--dark);text-align:right;max-width:43%;flex-shrink:0;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--muted);padding:9px 0 8px;line-height:1.5}
+.shopping{padding:0 14px}
+.empty{text-align:center;background:#e6f7e9;border:1px solid #95d5a5;border-radius:var(--radius);padding:24px;color:var(--green);font-weight:750}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.modal{color:var(--ink);border:1px solid #b9d1c0;border-radius:19px;width:min(94vw,420px);max-height:90vh;background:#fff;padding:20px;margin:auto;box-shadow:0 20px 70px #11241944}
+.modal::backdrop{background:#123d2e80}.modal h2{margin:0;font-size:23px;letter-spacing:-.04em}.modal .close{background:transparent;border:0;font-size:25px;line-height:1;padding:7px;color:var(--muted)}
+.modal-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.modal p{color:var(--muted);font-size:13px;margin:10px 0}
+.modal label{display:block;font-weight:700;font-size:13px;margin:16px 0 5px}.token{width:100%;padding:12px;border:1px solid #9dc0a4;border-radius:9px;background:#fff;color:var(--ink);font-size:16px}
+.primary,.secondary{width:100%;min-height:44px;padding:10px 12px;border-radius:9px;font-weight:700;margin-top:10px}.primary{background:var(--green);border:1px solid var(--green);color:white}.secondary{border:1px solid #cce6ce;background:#f2faef}
+.modal-status{font-size:13px;margin:10px 0;color:var(--green)}.modal-status.error{color:var(--red)}.modal details{font-size:13px;color:var(--muted);margin-top:12px}.modal summary{cursor:pointer;color:var(--green);font-weight:700}
+.modal ol{padding-left:20px}.modal li{margin:4px 0}.modal code{font-size:11px;overflow-wrap:anywhere}.sync-alert{font-size:13px;color:#a52a28;padding:0 2px 8px}.sync-alert:empty{display:none}.hidden{display:none!important}
+@media(min-width:650px){.shell{padding:36px 25px 65px}.cards{grid-template-columns:1fr 1fr;align-items:start}.section h3{margin-top:15px}.dish-head{min-height:76px}.progress-card{padding:20px 22px}.shopping{padding:0 20px}}
+@media(max-width:360px){.shell{padding-left:12px;padding-right:12px}.sync-btn{padding:8px}.item-amount{max-width:41%}.dish-head{padding:13px 12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main class="shell">
   <header class="top">
-    <div><p class="date">31 декабря / 1 января</p><h1>Новогодний стол<br>2027</h1><p class="subtitle">На двоих · с запасом на 1 января</p></div>
-    <button class="sync-btn" id="syncButton" type="button" aria-label="Настроить общую синхронизацию"><span id="syncDot" class="dot"></span><span id="syncText">Локально</span></button>
+    <div><h1>Новый год 2027</h1><p class="subtitle">Меню на 4 порции</p></div>
+    <button class="sync-btn" id="syncButton" type="button" aria-label="Настроить общую синхронизацию"><span id="syncDot" class="dot"></span><span id="syncText">Подключить</span></button>
   </header>
   <div class="progress-card">
     <div class="progress-top"><div><p class="progress-caption">Куплено</p><div class="progress-numbers"><span id="done">0</span> <small>из <span id="total">0</span></small></div></div><div class="progress-remaining" id="remaining"></div></div>
@@ -32,13 +93,13 @@
       <button id="tab-products" class="tab" role="tab" aria-selected="false" aria-controls="panel" tabindex="-1" type="button">Чек-лист</button>
     </div>
   </div>
-  <div class="toolbar"><h2 id="viewTitle">Меню</h2><button class="filter" id="filter" type="button" aria-pressed="false">Только осталось</button></div>
+  <div class="toolbar"><h2 class="sr-only" id="viewTitle">Меню</h2><button class="filter" id="filter" type="button" aria-pressed="false">Осталось купить</button></div>
   <div class="sync-alert" id="syncAlert" role="status"></div>
   <div id="panel" role="tabpanel" aria-labelledby="tab-dishes"></div>
 </main>
 <dialog id="syncDialog" class="modal" aria-labelledby="syncDialogTitle">
   <div class="modal-top"><h2 id="syncDialogTitle">Общий список</h2><button type="button" class="close" id="closeDialog" aria-label="Закрыть">×</button></div>
-  <p id="syncDescription">Подключите GitHub на каждом телефоне. Отметки будут общими.</p>
+  <p id="syncDescription">Введите токен для общего списка.</p>
   <form id="connectForm">
     <label for="token">GitHub-токен</label>
     <input class="token" id="token" type="password" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false" required>
@@ -48,7 +109,7 @@
   <button class="secondary hidden" id="retryButton" type="button">Обновить сейчас</button>
   <div class="modal-status" role="status" id="modalStatus"></div>
   <details id="setupHelp"><summary>Как получить токен</summary>
-    <ol><li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">New fine-grained token</a>.</li><li>Выберите короткий срок действия, <b>Only select repositories</b> → <code>new-year-2027</code>.</li><li>В Repository permissions установите <b>Contents: Read and write</b>, остальные разрешения не добавляйте.</li><li>Создайте токен и вставьте его сюда. Для второго телефона создайте отдельный токен с таким же ограничением.</li></ol>
+    <ol><li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">New fine-grained token</a>.</li><li>Выберите короткий срок действия, <b>Only select repositories</b> → <code>new-year-2027</code>.</li><li>В Repository permissions установите <b>Contents: Read and write</b>, остальные разрешения не добавляйте.</li><li>Создайте токен и вставьте его сюда. Для каждого телефона можно создать отдельный токен или использовать один ограниченный токен.</li></ol>
     <p>Токен хранится только в текущей вкладке и отправляется исключительно на api.github.com. Не публикуйте его и не отправляйте в чате. После закрытия вкладки может понадобиться ввести его снова.</p>
     <p>Отметки до подключения сохраняются на устройстве и синхронизируются при подключении. Данные списка в публичном репозитории видны всем, но менять их могут только авторизованные пользователи.</p>
   </details>
@@ -60,51 +121,51 @@ const BRANCH="checklist-state";
 const API="https://api.github.com/repos/"+REPO+"/contents/state.json";
 const STORAGE="ny2027:"+REPO+":";
 const products={
- chicken:["Копчёная куриная грудка","150–200 г","meat"],
- shrimp:["Креветки очищенные","200–250 г","meat"],
- turkey:["Вяленое бедро индейки «Индилайт»","100–150 г","meat"],
- fish:["Красная слабосолёная рыба","150 г","meat"],
- duck:["Утиные грудки с кожей","2 шт. · 600–800 г","meat"],
- caviar:["Имитированная икра","100–150 г","meat"],
- aspic:["Холодец из SPAR","300 г","meat"],
- potato:["Картофель","800 г","produce"],
+ chicken:["Копчёная куриная грудка","200–250 г","meat"],
+ shrimp:["Креветки очищенные","300–350 г","meat"],
+ turkey:["Вяленое бедро индейки «Индилайт»","150–200 г","meat"],
+ fish:["Красная слабосолёная рыба","250 г","meat"],
+ duck:["Утиные грудки с кожей","800–1000 г","meat"],
+ caviar:["Имитированная икра","150–200 г","meat"],
+ aspic:["Холодец из SPAR","400–500 г","meat"],
+ potato:["Картофель","1,2 кг","produce"],
  apple:["Яблоко","1 шт.","produce"],
  pomegranate:["Гранат","1 шт.","produce"],
- cherry:["Помидоры черри","150 г","produce"],
- cucumber:["Свежий огурец","1 шт.","produce"],
- eggplant:["Баклажаны","2 небольших","produce"],
+ cherry:["Помидоры черри","250 г","produce"],
+ cucumber:["Свежие огурцы","2 шт.","produce"],
+ eggplant:["Баклажаны","2 средних","produce"],
  garlic:["Чеснок","1 головка","produce"],
- orange:["Апельсины","2 шт.","produce"],
+ orange:["Апельсины","3 шт.","produce"],
  mandarin:["Мандарины","1 кг","produce"],
  microgreens:["Микрозелень горошка","1 уп.","produce"],
  rosemary:["Розмарин","по желанию","produce"],
  cheese:["Твёрдый сыр","100 г","dairy"],
- mozzarella:["Мини-моцарелла","125 г","dairy"],
- creamcheese:["Творожный сыр","250–300 г","dairy"],
- butter:["Хорошее сливочное масло","180 г","dairy"],
+ mozzarella:["Мини-моцарелла","200–250 г","dairy"],
+ creamcheese:["Творожный сыр","400 г","dairy"],
+ butter:["Сливочное масло","200 г","dairy"],
  milk:["Молоко","500 мл","dairy"],
- baguette:["Хороший багет","1 шт.","other"],
- lavash:["Тонкий лаваш","1 уп.","other"],
- walnuts:["Грецкие орехи","50–70 г","other"],
- honey:["Мёд","1–2 ч. л.","other"],
- mayo:["Майонез","если нужен","other"],
+ baguette:["Багет","1 большой","other"],
+ lavash:["Тонкий лаваш","2 больших листа","other"],
+ walnuts:["Грецкие орехи","80 г","other"],
+ honey:["Мёд","2–3 ч. л.","other"],
+ mayo:["Майонез","70–100 г","other"],
  spices:["Соль и перец","проверить дома","other"],
- skewers:["Шпажки для канапе","1 уп. / 8–10 шт.","other"],
+ skewers:["Шпажки для канапе","12–16 шт.","other"],
  sparkling0:["Безалкогольное шампанское","1 бут.","drinks"],
  sparkling:["Шампанское","2 бут.","drinks"],
  juice:["Соки","по желанию","drinks"],
  soda:["Газировка","по желанию","drinks"]
 };
 const dishes=[
- {group:"Салаты",name:"Салат с гранатом",portion:"500–600 г",ingredients:[["potato","150–200 г"],["apple"],["chicken"],["cheese"],["pomegranate"],["walnuts","25–35 г"],["mayo"]]},
- {group:"Салаты",name:"Салат с креветками",portion:"500–600 г · состав уточним",ingredients:[["shrimp"]],note:"Остальные ингредиенты добавим после выбора рецепта (цезарь или вариант с мандарином / ананасом)."},
- {group:"Закуски",name:"Канапе с индейкой",portion:"8–10 шт.",ingredients:[["turkey"],["mozzarella"],["cherry"],["skewers"]]},
- {group:"Закуски",name:"Рулетики с красной рыбой",portion:"8–10 шт.",ingredients:[["lavash"],["creamcheese","120–150 г"],["fish"],["cucumber"]]},
- {group:"Закуски",name:"Баклажаны с творожным сыром",portion:"6–8 шт.",ingredients:[["eggplant"],["creamcheese","130–150 г"],["garlic","2–3 зубчика"],["walnuts","25–35 г"]]},
- {group:"Закуски",name:"Бутерброды с икрой",portion:"10–12 шт.",ingredients:[["baguette"],["caviar"],["butter","70–100 г"],["microgreens"]]},
- {group:"Закуски",name:"Холодец из SPAR",portion:"300 г",ingredients:[["aspic"]]},
- {group:"Горячее",name:"Утиная грудка с апельсиновым соусом",portion:"2 грудки",ingredients:[["duck"],["orange"],["honey"],["butter","15–20 г"],["spices"],["rosemary"]]},
- {group:"Горячее",name:"Картофельное пюре",portion:"500–600 г",ingredients:[["potato","600–650 г"],["milk","100–150 мл"],["butter","30–40 г"],["spices"]]},
+ {group:"Салаты",name:"Салат с гранатом",portion:"800–900 г",ingredients:[["potato","250 г"],["apple"],["chicken"],["cheese"],["pomegranate"],["walnuts","40 г"],["mayo"]]},
+ {group:"Салаты",name:"Салат с креветками",portion:"700–800 г",ingredients:[["shrimp"]],note:"Рецепт ещё не выбран."},
+ {group:"Закуски",name:"Канапе с индейкой",portion:"12–16 шт.",ingredients:[["turkey"],["mozzarella"],["cherry"],["skewers"]]},
+ {group:"Закуски",name:"Рулетики с красной рыбой",portion:"16–20 шт.",ingredients:[["lavash"],["creamcheese","200 г"],["fish"],["cucumber"]]},
+ {group:"Закуски",name:"Баклажаны с творожным сыром",portion:"8–12 шт.",ingredients:[["eggplant"],["creamcheese","200 г"],["garlic","2–3 зубчика"],["walnuts","40 г"]]},
+ {group:"Закуски",name:"Бутерброды с икрой",portion:"14–16 шт.",ingredients:[["baguette"],["caviar"],["butter","80–100 г"],["microgreens"]]},
+ {group:"Закуски",name:"Холодец из SPAR",portion:"400–500 г",ingredients:[["aspic"]]},
+ {group:"Горячее",name:"Утиная грудка с апельсиновым соусом",portion:"4 порции",ingredients:[["duck"],["orange"],["honey"],["butter","20 г"],["spices"],["rosemary"]]},
+ {group:"Горячее",name:"Картофельное пюре",portion:"900 г",ingredients:[["potato","850–900 г"],["milk","150–200 мл"],["butter","40–50 г"],["spices"]]},
  {group:"Фрукты",name:"Мандарины",portion:"1 кг",ingredients:[["mandarin"]]},
  {group:"Напитки",name:"Напитки",portion:"",ingredients:[["sparkling0"],["sparkling"],["juice"],["soda"]]}
 ];
@@ -144,7 +205,7 @@ function render(){
  $("panel").setAttribute("aria-labelledby","tab-"+activeView);
  $("viewTitle").textContent=activeView==="dishes"?"Меню":"Все продукты";
  $("filter").setAttribute("aria-pressed",onlyRemaining);
- $("filter").textContent=onlyRemaining?"Показать всё":"Только осталось";
+ $("filter").textContent=onlyRemaining?"Показать всё":"Осталось купить";
  let s="";
  if(activeView==="dishes"){
    for(const g of [...new Set(dishes.map(d=>d.group))]){
@@ -160,7 +221,7 @@ function render(){
    }
  }else{
    for(const [key,name] of groups){
-     const rows=ids.filter(id=>products[id][2]===key&&(!onlyRemaining||!state[id])).map(id=>row(id,null,true)).join("");
+     const rows=ids.filter(id=>products[id][2]===key&&(!onlyRemaining||!state[id])).map(id=>row(id,null,false)).join("");
      if(rows)s+='<section class="section"><h3>'+html(name)+'</h3><div class="shopping">'+rows+'</div></section>';
    }
  }
@@ -194,14 +255,14 @@ $("panel").addEventListener("change",e=>{const id=e.target.dataset.product;if(!i
 function setStatus(value,msg=""){
  status=value;error=msg;
  $("syncDot").className="dot"+(value==="online"?" online":value==="pending"?" pending":value==="error"?" error":"");
- $("syncText").textContent=({local:"Локально",online:"Общий",pending:"Синхронизация",error:"Нет связи"})[value];
+ $("syncText").textContent=({local:"Подключить",online:"Общий список",pending:"Обновление…",error:"Нет связи"})[value];
  $("syncAlert").textContent=value==="error"?"Отметки сохранены на телефоне. "+msg:"";
  $("modalStatus").className="modal-status"+(value==="error"?" error":"");
  $("modalStatus").textContent=value==="online"?"Список подключён.":value==="pending"?"Синхронизируем…":value==="error"?msg:"";
  $("connectForm").classList.toggle("hidden",!!token&&authenticated);
  $("disconnectButton").classList.toggle("hidden",!token);
  $("retryButton").classList.toggle("hidden",!token);
- $("syncDescription").textContent=token&&authenticated?"Отметки обновляются на обоих устройствах автоматически.":"Подключите GitHub на каждом телефоне. Отметки будут общими.";
+ $("syncDescription").textContent=token&&authenticated?"Отметки обновляются на всех подключённых устройствах.":"Введите токен для общего списка.";
 }
 function scheduleSync(delay=300){if(!token)return;clearTimeout(syncTimer);syncTimer=setTimeout(sync,delay)}
 function encoded(value){
