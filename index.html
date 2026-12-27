@@ -131,6 +131,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .count{gap:.25em}.count .count-label{font:600 16px/1 var(--text);margin-left:auto;align-self:center}
 @media (max-width:375px){[role=tab]{padding:0 9px;font-size:25px}.filter{padding:0 8px;font-size:21px}.item label{gap:0 10px}.q{font-size:14px;white-space:normal;max-width:110px}.name{font-size:19px}}
 
+.remember-setting{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;margin-top:16px;cursor:pointer;min-height:32px}.remember-setting input{width:24px;height:24px;flex:none;accent-color:var(--fir);margin:0}.remember-note{font-size:12px;color:var(--muted);margin:0 0 12px 34px}
+
 </style></head>
 <body class="sviter"><main class="app"></main>
 <dialog id="sync-dialog" aria-labelledby="sync-title">
@@ -139,13 +141,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <form id="connect-form">
     <label for="sync-token">GitHub-токен</label>
     <input id="sync-token" type="password" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false" required>
-    <button id="connect-submit" type="submit">Подключить</button>
   </form>
+  <label class="remember-setting" for="remember-token"><input id="remember-token" type="checkbox"><span>Запомнить на этом устройстве</span></label>
+  <p class="remember-note">Только на личном устройстве. Токен останется в браузере после закрытия вкладки.</p>
+  <button id="connect-submit" form="connect-form" type="submit">Подключить</button>
   <button id="retry-sync" type="button" hidden>Обновить сейчас</button>
   <button id="disconnect-sync" type="button" hidden>Отключить на этом устройстве</button>
   <details><summary>Как получить токен</summary>
     <p>Создайте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">fine-grained token</a> для репозитория <b>new-year-2027</b>. В правах выберите <b>Contents → Read and write</b>, срок действия — на время праздников.</p>
-    <p>Токен хранится только в текущей вкладке. Не публикуйте его. Без связи галочки сохраняются на устройстве.</p>
+    <p>Без галочки токен хранится только в текущей вкладке. При отключении он удаляется из браузера. Не публикуйте токен. Без связи покупки сохраняются на устройстве.</p>
   </details>
 </dialog>
 
@@ -285,7 +289,7 @@ const svg=(tag,a,inner='')=>`<${tag} ${Object.entries(a).map(([k,v])=>`${k}="${v
 const RED='#dd1f33',WH='#ffffff',DK='#4b0713',PK='#ffb3c6',GR='#0b7350';
 const COLS=66;
 /* Фото над прогрессом: горизонтальное, 16:10. Впишите путь, например 'photo.jpg'. Пусто: кнопка «Добавить фото». */
-let PHOTO='family.webp';
+let PHOTO='family.webp?v=2';
 const PH=42, ST=9; // высота фото и ряда прогресса, в петлях
 const G={ // буквы 5×7
  'Н':['#...#','#...#','#...#','#####','#...#','#...#','#...#'],'О':['.###.','#...#','#...#','#...#','#...#','#...#','.###.'],
@@ -367,8 +371,22 @@ function readStorage(storage,key,fallback){try{const val=storage.getItem(STORAGE
 function writeStorage(storage,key,val){try{storage.setItem(STORAGE+key,JSON.stringify(val))}catch{}}
 function clean(obj){return Object.fromEntries(IDS.filter(id=>typeof obj?.[id]==="boolean").map(id=>[id,obj[id]]))}
 let remote=clean(readStorage(localStorage,"remote",{})),pending=clean(readStorage(localStorage,"pending",{}));
+const storedToken=readStorage(localStorage,"remembered-token","");
+let remembered=typeof storedToken==="string"&&storedToken.length>0;
 let token=readStorage(sessionStorage,"token","");
 if(typeof token!=="string")token="";
+if(!token&&remembered)token=storedToken;
+function persistTokenChoice(){
+  if(remembered&&token)writeStorage(localStorage,"remembered-token",token);
+  else {try{localStorage.removeItem(STORAGE+"remembered-token")}catch{}}
+}
+function forgetToken(){
+  generation++;token="";remembered=false;authenticated=false;
+  try{sessionStorage.removeItem(STORAGE+"token");localStorage.removeItem(STORAGE+"remembered-token")}catch{}
+  clearTimeout(syncTimer);
+  const el=$('#remember-token');if(el)el.checked=false;
+  setStatus("local");
+}
 let busy=false,authenticated=false,status=token?"pending":"local",generation=0,syncTimer=null;
 function current(){return {...remote,...pending}}
 function save(){writeStorage(localStorage,"remote",remote);writeStorage(localStorage,"pending",pending)}
@@ -398,6 +416,7 @@ function setStatus(value,msg=""){
   $('#sync-message').textContent=value==="online"?"Общий список подключён.":value==="pending"?"Обновляем список…":value==="error"?msg:"Введите токен GitHub для общего списка.";
   $('#sync-message').classList.toggle("err",value==="error");
   $('#connect-form').hidden=!!token&&authenticated;
+  $('#connect-submit').hidden=!!token&&authenticated;
   $('#disconnect-sync').hidden=!token;
   $('#retry-sync').hidden=!token;
 }
@@ -454,14 +473,16 @@ async function syncRemote(){
 function initShared(){
   const dialog=$('#sync-dialog');
   $('#close-sync').onclick=()=>dialog.close();
+  $('#remember-token').checked=remembered;
+  $('#remember-token').onchange=e=>{remembered=e.target.checked;persistTokenChoice()};
   dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
   $('#connect-form').addEventListener('submit',async e=>{
     e.preventDefault();const next=$('#sync-token').value.trim();if(!next)return;
-    generation++;token=next;authenticated=false;writeStorage(sessionStorage,"token",token);$('#sync-token').value="";
+    generation++;token=next;authenticated=false;writeStorage(sessionStorage,"token",token);persistTokenChoice();$('#sync-token').value="";
     setStatus("pending");$('#connect-submit').disabled=true;
     try{await syncRemote()}finally{$('#connect-submit').disabled=false}
   });
-  $('#disconnect-sync').onclick=()=>{generation++;token="";authenticated=false;try{sessionStorage.removeItem(STORAGE+"token")}catch{}clearTimeout(syncTimer);setStatus("local")};
+  $('#disconnect-sync').onclick=()=>forgetToken();
   $('#retry-sync').onclick=()=>scheduleSync(0);
   addEventListener("online",()=>scheduleSync(0));
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")scheduleSync(0)});
