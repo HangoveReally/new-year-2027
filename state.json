@@ -10,12 +10,12 @@
     "eggplant": false,
     "garlic": true,
     "orange": true,
+    "cheese": true,
     "mozzarella": true,
     "creamcheese": true,
-    "butter": false,
+    "butter": true,
     "milk": false,
     "sparkling0": false,
-    "sparkling": false,
-    "cheese": true
+    "sparkling": false
   }
 }
