@@ -2,7 +2,7 @@
   "version": 1,
   "checked": {
     "shrimp": true,
-    "duck": false,
+    "duck": true,
     "potato": false,
     "apple": true,
     "eggplant": false,
