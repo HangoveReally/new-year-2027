@@ -142,6 +142,42 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 .remember-setting{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;margin-top:16px;cursor:pointer;min-height:32px}.remember-setting input{width:24px;height:24px;flex:none;accent-color:var(--fir);margin:0}.remember-note{font-size:12px;color:var(--muted);margin:0 0 12px 34px}
 
+/* Food and gifts use the same sweater, with independent progress. */
+.scope-tabs{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px 6px 0;background:var(--wool-dark)}
+.scope-tabs button{font:800 30px/.95 var(--display);min-height:49px;position:relative;background:#7a2032;color:#fff;box-shadow:inset 0 -3px 0 #ffffff24}
+.scope-tabs button[aria-pressed=true]{background:var(--wool);box-shadow:inset 0 -4px 0 var(--pink)}
+.scope-tabs button:focus-visible{outline-color:#fff;outline-offset:-4px}
+.gift-ctl{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px;min-height:56px}
+.gift-ctl[hidden],.ctl[hidden],.gift-editor-opt[hidden],#gift-delete[hidden]{display:none!important}
+.gift-edit{font:700 24px/1 var(--display);padding:0 12px;min-height:44px;text-align:left}
+.gift-edit[aria-pressed=true]{background:var(--pink);color:var(--ink)}
+.gift-cat{padding-bottom:18px}
+.gift-cat h2{font-size:clamp(31px,9vw,44px);line-height:.95;padding:12px 0 4px;overflow-wrap:anywhere}
+.gift-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:8px}
+.gift-heading .gift-progress{display:flex;align-items:center;gap:2px;flex:none;white-space:nowrap;font-size:15px;font-weight:700}
+.gift-heading .gift-progress svg{width:14px;height:13px}
+.gift-row{display:flex;align-items:center;gap:10px;border-top:1px solid var(--hair)}
+.gift-row>.item{flex:1}
+.gift-row .item label{grid-template-columns:auto minmax(0,1fr);gap:0 12px}
+.gift-row .n{overflow-wrap:anywhere}
+.gift-row .opt{display:block;font:500 13px/1.3 var(--text);color:var(--mut);margin-top:3px}
+.gift-action{font:700 23px/1 var(--display);min-height:44px;min-width:44px;flex:none;border:2px solid currentColor}
+.gift-add{display:block;width:100%;margin-top:10px;min-height:44px;padding:8px 12px;font-weight:700;text-align:left;border:2px dashed currentColor}
+.gift-add-group{background:var(--fir);color:#fff;padding:10px 16px}
+.gift-add-group .gift-add{margin:0}
+.gift-cat .gift-closed{padding-top:2px}
+.gift-empty{min-height:220px}
+#gift-editor{width:min(calc(100% - 24px),380px);max-height:calc(100dvh - 24px);overflow:auto;border:2px solid var(--wool-dark);border-top:6px solid var(--wool-dark);box-shadow:0 8px 26px #2c030a42;margin:auto;padding:16px;background:#fff;color:var(--ink);font:500 16px/1.35 var(--text)}
+#gift-editor::backdrop{background:#2c030a65}
+#close-gift-editor{font:700 29px/1 var(--text);min-width:44px;min-height:44px}
+#gift-name{width:100%;border:2px solid var(--wool-dark);padding:12px 10px;font:500 16px/1.4 var(--text);color:var(--ink);border-radius:0;margin:6px 0 0}
+#gift-editor label{font-weight:700}
+.gift-editor-opt{display:flex;gap:10px;align-items:center;min-height:44px;margin:10px 0}
+.gift-editor-opt input{width:24px;height:24px;accent-color:var(--fir)}
+.gift-save,.gift-delete{display:block;width:100%;padding:10px 12px;min-height:46px;font-weight:700;margin-top:12px;border:2px solid var(--fir);background:var(--fir);color:#fff}
+.gift-delete{background:#fff;color:var(--wool-dark);border-color:var(--wool-dark)}
+@media(max-width:375px){.gift-edit{font-size:21px;padding-inline:8px}.scope-tabs button{font-size:27px}.gift-row .n{font-size:17px}.gift-heading{gap:6px}.gift-action{min-width:42px}}
+
 </style></head>
 <body class="sviter"><main class="app"></main>
 <dialog id="sync-dialog" aria-labelledby="sync-title">
@@ -161,6 +197,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <p>Без галочки токен хранится только в текущей вкладке. При отключении он удаляется из браузера. Не публикуйте токен. Без связи покупки сохраняются на устройстве.</p>
   </details>
 </dialog>
+<dialog id="gift-editor" aria-labelledby="gift-editor-title">
+  <div class="sync-titlebar"><h2 id="gift-editor-title">Подарок</h2><button id="close-gift-editor" type="button" aria-label="Закрыть">×</button></div>
+  <form id="gift-form">
+    <label for="gift-name">Название</label>
+    <input id="gift-name" name="name" maxlength="160" required autocomplete="off">
+    <label class="gift-editor-opt" for="gift-optional"><input id="gift-optional" type="checkbox"> Необязательный подарок</label>
+    <button class="gift-save" type="submit">Сохранить</button>
+    <button class="gift-delete" id="gift-delete" type="button" hidden>Удалить</button>
+  </form>
+</dialog>
+
 
 <script>
 /* Общая логика прототипа: данные, отметки, вкладки, фильтр, снег.
@@ -201,7 +248,7 @@ const MENU = [
   ['drinks','Напитки',[['Напитки','',[['sparkling0','1 бут.'],['sparkling','2 бут.'],['juice','по желанию'],['soda','по желанию']]]]]
 ];
 const IDS = Object.keys(PRODUCTS), TOTAL = IDS.length;
-const S = { bought:new Set(), tab:'dishes', left:false, open:new Set(['0-0']), sync:'off' };
+const S = { bought:new Set(), tab:'dishes', scope:'food', left:false, giftLeft:false, giftEdit:false, open:new Set(['0-0']), sync:'off' };
 const REDUCED = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
 const SYNC = { off:'Подключить', wait:'Обновляем', on:'Подключено', err:'Нет связи' };
@@ -211,6 +258,7 @@ const item = (id,q)=>`<li class="item${S.bought.has(id)?' on':''}" data-id="${id
 const has = id=>!S.left||!S.bought.has(id);
 
 function panel(){
+  if(S.scope==='gifts')return giftPanel();
   let h='';
   if(S.tab==='dishes'){
     MENU.forEach(([c,title,dishes],ci)=>{
@@ -235,13 +283,14 @@ function panel(){
   sync();V.layout&&V.layout();
 }
 function sync(changed){
+  if(S.scope==='gifts')return giftProgress();
   const n=S.bought.size;
   $$('.item').forEach(e=>{const on=S.bought.has(e.dataset.id);e.classList.toggle('on',on);$('input',e).checked=on});
   $$('.dish').forEach(d=>{const ids=d.dataset.ids.split(','),k=ids.filter(i=>S.bought.has(i)).length;
     d.classList.toggle('done',k===ids.length);
     $('.meter',d).innerHTML=V.meter(ids.map(i=>S.bought.has(i)))+`<span class="sr">куплено ${k} из ${ids.length}</span>`});
-  $('.count b').textContent=n;
-  const p=$('.prog');p.setAttribute('aria-valuenow',n);p.setAttribute('aria-valuetext',`куплено ${n} из ${TOTAL}`);
+  $('.count b').textContent=n;$('#count-total').textContent='из '+TOTAL;$('.count-label').textContent='Куплено';
+  const p=$('.prog');p.setAttribute('aria-label','Куплено продуктов');p.setAttribute('aria-valuemax',TOTAL);p.setAttribute('aria-valuenow',n);p.setAttribute('aria-valuetext',`куплено ${n} из ${TOTAL}`);
   V.update(S.bought,changed);
 }
 let tt;
@@ -253,22 +302,36 @@ function toast(id){
 function start(){
   $('.app').innerHTML=`<canvas class="snow" aria-hidden="true"></canvas>
   <header class="top"><h1>${V.title||'Новый год <span>2027</span>'}</h1><button class="sync" type="button" data-s="off" aria-controls="sync-dialog" aria-haspopup="dialog" aria-expanded="false" aria-label="Синхронизация: подключить"><i aria-hidden="true"></i><span class="sr">${SYNC.off}</span></button></header>
-  <section class="hero"><div class="art" aria-hidden="true"></div><p class="count"><b></b> <span>из ${TOTAL}</span><span class="count-label">Куплено</span></p></section>
+  <section class="hero"><div class="art" aria-hidden="true"></div><p class="count"><b></b> <span id="count-total">из ${TOTAL}</span><span class="count-label">Куплено</span></p></section>
   <nav class="bar"><div class="prog" role="progressbar" aria-label="Куплено продуктов" aria-valuemin="0" aria-valuemax="${TOTAL}"></div>
-   <div class="ctl"><div class="tabs" role="tablist"><button role="tab" id="t-dishes" aria-controls="panel" aria-selected="true">Блюда</button><button role="tab" id="t-list" aria-controls="panel" aria-selected="false" tabindex="-1">Чек-лист</button></div>
-   <button class="filter" aria-pressed="false">Некупленные</button></div></nav>
+   <div class="scope-tabs" role="group" aria-label="Список покупок"><button type="button" id="scope-food" aria-pressed="true">Еда</button><button type="button" id="scope-gifts" aria-pressed="false">Подарки</button></div>
+   <div class="ctl food-ctl"><div class="tabs" role="tablist"><button role="tab" id="t-dishes" aria-controls="panel" aria-selected="true">Блюда</button><button role="tab" id="t-list" aria-controls="panel" aria-selected="false" tabindex="-1">Чек-лист</button></div>
+   <button class="filter food-filter" aria-pressed="false">Некупленные</button></div>
+   <div class="gift-ctl" hidden><button type="button" class="gift-edit" aria-pressed="false">Редактировать</button><button class="filter gift-filter" type="button" aria-pressed="false">Некупленные</button></div></nav>
   <div id="panel" role="tabpanel"></div><div class="toast" role="status" inert></div>`;
   V.mount($('.art'),$('.prog'));panel();
   const setTab=t=>{if(S.tab===t)return;S.tab=t;$$('[role=tab]').forEach(b=>{const on=b.id==='t-'+t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});panel();toList()};
   const toList=()=>{const y=$('#panel').getBoundingClientRect().top+scrollY-(getComputedStyle($('.bar')).position==='sticky'?$('.bar').offsetHeight:0);if(scrollY>y)scrollTo(0,y)};
   $$('[role=tab]').forEach(b=>{b.onclick=()=>setTab(b.id.slice(2));b.onkeydown=e=>{if(/Arrow(Left|Right)/.test(e.key)){const o=$$('[role=tab]').find(x=>x!==b);o.focus();o.click()}}});
-  $('.filter').onclick=e=>{S.left=!S.left;e.currentTarget.setAttribute('aria-pressed',S.left);panel();toList()};
+  $('.food-filter').onclick=e=>{S.left=!S.left;e.currentTarget.setAttribute('aria-pressed',S.left);panel();toList()};
+  const scope=mode=>{
+    if(S.scope===mode)return;S.scope=mode;
+    $('#scope-food').setAttribute('aria-pressed',mode==='food');$('#scope-gifts').setAttribute('aria-pressed',mode==='gifts');
+    $('.food-ctl').hidden=mode!=='food';$('.gift-ctl').hidden=mode!=='gifts';$('.toast').classList.remove('show');$('.toast').inert=true;
+    panel();toList();
+  };
+  $('#scope-food').onclick=()=>scope('food');$('#scope-gifts').onclick=()=>scope('gifts');
+  $('.gift-edit').onclick=()=>{S.giftEdit=!S.giftEdit;giftPanel();};
+  $('.gift-filter').onclick=()=>{S.giftLeft=!S.giftLeft;giftPanel();toList();};
+  initGiftEditor();
   $('.sync').onclick=openSyncDialog;
   $('#panel').addEventListener('click',e=>{
+    if(S.scope==='gifts')return giftClick(e);
     if(e.target.closest('#showall')) return $('.filter').click();
     const h=e.target.closest('.head');if(!h)return;const d=h.closest('.dish'),k=d.dataset.key,o=!S.open.has(k);
     S.open[o?'add':'delete'](k);d.classList.toggle('open',o);h.setAttribute('aria-expanded',o);$('.fold',d).inert=!o;V.layout&&V.layout()});
   $('#panel').addEventListener('change',e=>{
+    if(S.scope==='gifts')return giftChange(e);
     const itemEl=e.target.closest('.item');if(!itemEl)return;const id=itemEl.dataset.id,on=e.target.checked;changeProduct(id,on);sync(id);
     if(S.left&&on){$$(`.item[data-id=${id}]`).forEach(x=>x.classList.add('gone'));toast(id);setTimeout(()=>{if(S.left)panel()},REDUCED?0:520)}});
   snow();
@@ -369,7 +432,7 @@ const V={title:'<span class="sr">Новый год 2027</span>',edge:'<span clas
   const css=[];k.forEach((c,i)=>k.concat('bar').forEach(p=>{if(p!==c)css.push(`${p==='bar'?'':'.c-'+p+'+'}.cat.c-${c}{--teeth:${teeth(p==='bar'?DK:T[p],T[c])}}`)}));
   css.sort((a,b)=>a.startsWith('.cat')?-1:b.startsWith('.cat')?1:0);
   const s=document.createElement('style');s.textContent=css.join('\n');document.head.append(s)},
- update(b){const to=b.size/TOTAL;$('.prog i').style.width=to*100+'%';cancelAnimationFrame(raf);if(REDUCED||!V.ok){V.ok=1;cur=to;return draw(cur)}
+ update(b,changed,total=TOTAL){const to=total?b.size/total:0;$('.prog i').style.width=to*100+'%';cancelAnimationFrame(raf);if(REDUCED||!V.ok){V.ok=1;cur=to;return draw(cur)}
   const from=cur,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/450);cur=from+(to-from)*k;draw(cur);if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}};
 
 /* Shared checklist: same file, IDs and storage keys as the previous production app. */
@@ -405,7 +468,7 @@ function refreshState(){
   const next=loadCurrent();
   const changed=next.size!==S.bought.size||[...next].some(id=>!S.bought.has(id));
   S.bought=next;
-  if(changed){if(S.left)panel();else sync()}
+  if(changed&&S.scope==='food'){if(S.left)panel();else sync()}
 }
 function changeProduct(id,on){
   if(!IDS.includes(id))return;
@@ -460,7 +523,7 @@ async function syncRemote(){
       authenticated=true;remote=clean(data.checked);
       const changes={...pending};
       save();refreshState();
-      if(!Object.keys(changes).length){setStatus("online");return}
+      if(!Object.keys(changes).length){await syncGiftRemote(credential,stillActive);if(stillActive())setStatus(Object.keys(pending).length||giftPending.length?"pending":"online");return}
       setStatus("pending");
       const merged={...remote,...changes};
       try{
@@ -468,8 +531,9 @@ async function syncRemote(){
         if(!stillActive())return;
         remote=merged;
         for(const id of Object.keys(changes))if(pending[id]===changes[id])delete pending[id];
-        save();refreshState();setStatus(Object.keys(pending).length?"pending":"online");return;
-      }catch(e){if(e.status!==409&&e.status!==422)throw e;if(attempt===3)throw e;await new Promise(r=>setTimeout(r,200+Math.random()*350))}
+        save();refreshState();
+      }catch(e){if(e.status!==409&&e.status!==422)throw e;if(attempt===3)throw e;await new Promise(r=>setTimeout(r,200+Math.random()*350));continue}
+      await syncGiftRemote(credential,stillActive);if(stillActive())setStatus(Object.keys(pending).length||giftPending.length?"pending":"online");return;
     }
   }catch(e){if(stillActive()){
     if([401,403,404].includes(e.status))authenticated=false;
@@ -477,7 +541,7 @@ async function syncRemote(){
   }}finally{
     busy=false;
     if(token&&generation!==gen)scheduleSync(0);
-    else if(token&&Object.keys(pending).length&&status==="pending")scheduleSync(300);
+    else if(token&&(Object.keys(pending).length||giftPending.length)&&status==="pending")scheduleSync(300);
   }
 }
 function initShared(){
@@ -499,6 +563,157 @@ function initShared(){
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")scheduleSync(0)});
   setInterval(()=>{if(token&&document.visibilityState==="visible")syncRemote()},8000);
   setStatus(status);if(token)scheduleSync(0);
+}
+
+/* Gifts are a separate shared document. Operations merge per field, without resetting food. */
+const GIFT_API="https://api.github.com/repos/"+REPO+"/contents/gifts.json";
+const GIFT_SEED={"version":1,"groups":[{"id":"grandma-k","name":"Бабушка Кристины","items":[{"id":"star-stand","name":"Подставка-звёздочка","checked":true},{"id":"board","name":"Разделочная доска","checked":true},{"id":"tea-star","name":"Чай в звёздочке","checked":true}]},{"id":"grandma-good","name":"Моя бабушка (добрая)","items":[{"id":"containers","name":"Стеклянные контейнеры","checked":true},{"id":"tree-stand","name":"Подставка-ёлочка","checked":true},{"id":"tea-star","name":"Чай в звёздочке","checked":true}]},{"id":"grandma-grumpy","name":"Бабушка (злюшка)","items":[{"id":"diffuser","name":"Аромадиффузор","checked":true},{"id":"tea-square","name":"Чай в квадратной коробке","checked":true},{"id":"towel","name":"Полотенце","checked":false,"optional":true}]},{"id":"mom","name":"Мама","items":[{"id":"tray","name":"Новогодний противень","checked":true},{"id":"cosmetics","name":"Косметика / уход","checked":false}]},{"id":"brother","name":"Брат и его возлюбленная","items":[{"id":"mugs","name":"Парные кружки","checked":true},{"id":"nutella","name":"Новогодняя Nutella","checked":true},{"id":"asian-box","name":"Бокс с азиатскими снеками и напитками","checked":false}]},{"id":"dad","name":"Папа","items":[{"id":"ozon","name":"Сертификат Ozon — 2 500 ₽","checked":false}]},{"id":"dad-k","name":"Папа Кристины","items":[{"id":"ozon","name":"Сертификат Ozon — 2 500 ₽","checked":false}]},{"id":"mom-k","name":"Мама Кристины","items":[{"id":"unselected","name":"Подарок не выбран","checked":false}]},{"id":"grandpa-k","name":"Дедушка Кристины","items":[{"id":"unselected","name":"Подарок не выбран","checked":false}]}]};
+const GIFT_ID=/^[a-zA-Z0-9_-]{1,80}$/;
+const giftName=v=>typeof v==="string"?v.trim().slice(0,160):"";
+const giftId=v=>typeof v==="string"&&GIFT_ID.test(v);
+const giftEscape=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function validateGifts(data){
+  if(data?.version!==1||!Array.isArray(data.groups))throw Error("Invalid gifts");
+  const groups=[],seen=new Set();
+  for(const g of data.groups){
+    if(!giftId(g?.id)||!giftName(g.name)||seen.has(g.id)||!Array.isArray(g.items))continue;
+    seen.add(g.id);const items=[],used=new Set();
+    for(const i of g.items){
+      if(!giftId(i?.id)||!giftName(i.name)||used.has(i.id))continue;
+      used.add(i.id);items.push({id:i.id,name:giftName(i.name),checked:i.checked===true,optional:i.optional===true});
+    }
+    groups.push({id:g.id,name:giftName(g.name),items});
+  }
+  return {version:1,groups};
+}
+let giftRemote;try{giftRemote=validateGifts(readStorage(localStorage,"gifts-remote",GIFT_SEED))}catch{giftRemote=validateGifts(GIFT_SEED)}
+let giftPending=readStorage(localStorage,"gifts-pending",[]);
+if(!Array.isArray(giftPending))giftPending=[];
+let giftEditor=null;
+const giftUID=()=>crypto.randomUUID();
+function applyGiftOps(base,ops){
+ const data=JSON.parse(JSON.stringify(base));
+ for(const op of ops){
+  if(!op||!giftId(op.gid))continue;
+  const g=data.groups.find(x=>x.id===op.gid);
+  if(op.kind==="group-add"){if(!g&&giftName(op.name))data.groups.push({id:op.gid,name:giftName(op.name),items:[]});continue;}
+  if(!g)continue;
+  if(op.kind==="group-name"){if(giftName(op.name))g.name=giftName(op.name);continue;}
+  if(op.kind==="group-delete"){data.groups=data.groups.filter(x=>x.id!==op.gid);continue;}
+  if(!giftId(op.iid))continue;
+  const i=g.items.find(x=>x.id===op.iid);
+  if(op.kind==="item-add"){if(!i&&giftName(op.name))g.items.push({id:op.iid,name:giftName(op.name),checked:false,optional:!!op.optional});continue;}
+  if(!i)continue;
+  if(op.kind==="item-name"&&giftName(op.name))i.name=giftName(op.name);
+  if(op.kind==="item-optional")i.optional=!!op.optional;
+  if(op.kind==="item-check")i.checked=!!op.checked;
+  if(op.kind==="item-delete")g.items=g.items.filter(x=>x.id!==op.iid);
+ }
+ return data;
+}
+const giftCurrent=()=>applyGiftOps(giftRemote,giftPending);
+function saveGifts(){writeStorage(localStorage,"gifts-remote",giftRemote);writeStorage(localStorage,"gifts-pending",giftPending)}
+function queueGift(...ops){
+  giftPending.push(...ops.map(o=>({...o,opId:giftUID()})));saveGifts();
+  if(S.scope==="gifts")giftPanel();
+  if(token){setStatus("pending");scheduleSync(300);}
+}
+function giftProgress(){
+ const all=giftCurrent().groups.flatMap(g=>g.items.map(i=>({...i,key:g.id+"/"+i.id}))).filter(i=>!i.optional);
+ const done=new Set(all.filter(i=>i.checked).map(i=>i.key)),total=all.length;
+ $('.count b').textContent=done.size;$('#count-total').textContent="из "+total;$('.count-label').textContent="Подарков куплено";
+ const p=$('.prog');p.setAttribute('aria-label','Куплено подарков');p.setAttribute('aria-valuemax',total);p.setAttribute('aria-valuenow',done.size);p.setAttribute('aria-valuetext','куплено '+done.size+' из '+total);
+ V.update(done,undefined,total);
+}
+function giftPanel(){
+ const {groups}=giftCurrent();
+ const editing=S.giftEdit,only=S.giftLeft&&!editing;
+ let h=editing?'<div class="gift-add-group"><button class="gift-add" data-gift-action="group-add">+ Добавить получателя</button></div>':'';
+ let shown=0;
+ const colors=['salads','snacks','hot','fruit','drinks'];
+ groups.forEach((g,index)=>{
+  const items=g.items.filter(i=>!only||!i.checked);if(only&&!items.length&&g.items.length)return;
+  const mandatory=g.items.filter(i=>!i.optional),done=mandatory.filter(i=>i.checked).length;
+  const editGroup=editing?'<button class="gift-action" data-gift-action="group-name" aria-label="Изменить получателя">✎</button>':'';
+  const giftRows=items.map(i=>`<li class="gift-row" data-iid="${i.id}"><div class="item${i.checked?' on':''}"><label><input class="gift-check" type="checkbox"${i.checked?' checked':''}><span class="box" aria-hidden="true">${V.mark}</span><span class="n">${giftEscape(i.name)}${i.optional?'<small class="opt">Необязательно</small>':''}</span></label></div>${editing?'<button class="gift-action" data-gift-action="item-name" aria-label="Изменить подарок">✎</button>':''}</li>`).join('');
+  h+=`<section class="cat gift-cat c-${colors[index%colors.length]}${shown===0?' gift-first':''}" data-gid="${g.id}">${V.edge}<div class="gift-heading"><h2>${giftEscape(g.name)}</h2><span class="gift-progress">${done}/${mandatory.length}</span>${editGroup}</div><ul>${giftRows}</ul>${editing?'<button class="gift-add" data-gift-action="item-add">+ Добавить подарок</button>':''}</section>`;
+  shown++;
+ });
+ if(!shown)h+=`<div class="empty gift-empty"><p>${groups.length?'Всё куплено':'Подарков пока нет'}</p><button class="btn" id="gift-showall">${groups.length?'Показать все подарки':'Добавить получателя'}</button></div>`;
+ $('#panel').innerHTML=h;$('#panel').setAttribute('aria-labelledby','scope-gifts');
+ $('.gift-edit').setAttribute('aria-pressed',editing);$('.gift-edit').textContent=editing?'Готово':'Редактировать';
+ $('.gift-filter').setAttribute('aria-pressed',S.giftLeft);$('.gift-filter').disabled=editing;
+ giftProgress();V.layout&&V.layout();
+}
+function editGift(kind,gid,iid){
+ const g=giftCurrent().groups.find(g=>g.id===gid),i=g?.items.find(i=>i.id===iid);
+ const group=kind.startsWith("group"),adding=kind.endsWith("add");
+ if(!adding&&!(group?g:i))return;
+ giftEditor={kind,gid,iid,gname:g?.name,iname:i?.name,optional:!!i?.optional};
+ $('#gift-editor-title').textContent=group?(adding?'Новый получатель':'Получатель'):(adding?'Новый подарок':'Подарок');
+ $('#gift-name').value=adding?'':(group?g.name:i.name);
+ $('#gift-name').placeholder=group?'Имя или получатель':'Название подарка';
+ $('.gift-editor-opt').hidden=group;
+ $('#gift-optional').checked=!group&&!!i?.optional;
+ $('#gift-delete').hidden=adding;
+ $('#gift-editor').showModal();$('#gift-name').focus();$('#gift-name').select();
+}
+function initGiftEditor(){
+ const d=$('#gift-editor');
+ $('#close-gift-editor').onclick=()=>d.close();
+ $('#gift-form').onsubmit=e=>{
+   e.preventDefault();const name=giftName($('#gift-name').value);if(!name||!giftEditor)return;
+   const {kind,gid,iid,gname,iname,optional:oldOptional}=giftEditor,optional=$('#gift-optional').checked;
+   const ops=[];
+   if(kind==="group-add")ops.push({kind,gid:giftUID(),name});
+   if(kind==="group-name"&&name!==gname)ops.push({kind,gid,name});
+   if(kind==="item-add")ops.push({kind,gid,iid:giftUID(),name,optional});
+   if(kind==="item-name"){
+     if(name!==iname)ops.push({kind,gid,iid,name});
+     if(optional!==oldOptional)ops.push({kind:"item-optional",gid,iid,optional});
+   }
+   d.close();if(ops.length)queueGift(...ops);
+ };
+ $('#gift-delete').onclick=()=>{
+   if(!giftEditor)return;
+   const {kind,gid,iid}=giftEditor,group=kind.startsWith("group");
+   if(!confirm(group?'Удалить получателя и все его подарки?':'Удалить этот подарок?'))return;
+   d.close();queueGift({kind:group?"group-delete":"item-delete",gid,iid});
+ };
+ d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});
+ d.addEventListener('close',()=>giftEditor=null);
+}
+function giftClick(e){
+ if(e.target.closest('#gift-showall')){if(!giftCurrent().groups.length){S.giftEdit=true;giftPanel();editGift('group-add');}else{S.giftLeft=false;giftPanel();}return;}
+ const b=e.target.closest('[data-gift-action]');if(!b)return;
+ editGift(b.dataset.giftAction,b.closest('[data-gid]')?.dataset.gid,b.closest('[data-iid]')?.dataset.iid);
+}
+function giftChange(e){
+ if(!e.target.matches('.gift-check'))return;
+ const gid=e.target.closest('[data-gid]').dataset.gid,iid=e.target.closest('[data-iid]').dataset.iid;
+ queueGift({kind:"item-check",gid,iid,checked:e.target.checked});
+}
+function acceptGiftRemote(data){
+ const before=JSON.stringify(giftCurrent());giftRemote=data;saveGifts();
+ if(S.scope==="gifts"&&before!==JSON.stringify(giftCurrent()))giftPanel();
+}
+async function syncGiftRemote(credential,stillActive){
+ for(let attempt=0;attempt<4;attempt++){
+   const file=await request(GIFT_API+"?ref="+encodeURIComponent(BRANCH),"GET",credential);
+   if(!stillActive())return;
+   const data=validateGifts(decoded(file.content));
+   acceptGiftRemote(data);
+   const ops=giftPending.slice();if(!ops.length)return;
+   const merged=applyGiftOps(data,ops);
+   try{
+     if(JSON.stringify(data)!==JSON.stringify(merged))await request(GIFT_API,"PUT",credential,{message:"Update gift checklist",content:encoded(merged),sha:file.sha,branch:BRANCH});
+     if(!stillActive())return;
+     const before=JSON.stringify(giftCurrent()),sent=new Set(ops.map(o=>o.opId));
+     giftPending=giftPending.filter(o=>!sent.has(o.opId));giftRemote=merged;saveGifts();
+     if(S.scope==="gifts"&&before!==JSON.stringify(giftCurrent()))giftPanel();
+     return;
+   }catch(e){if(e.status!==409&&e.status!==422)throw e;if(attempt===3)throw e;await new Promise(r=>setTimeout(r,200+Math.random()*350))}
+ }
 }
 
 start();initShared();
