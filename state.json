@@ -2,11 +2,11 @@
   "version": 1,
   "checked": {
     "potato": false,
-    "apple": false,
+    "apple": true,
     "eggplant": false,
+    "garlic": true,
     "milk": false,
     "sparkling0": false,
-    "sparkling": false,
-    "garlic": true
+    "sparkling": false
   }
 }
