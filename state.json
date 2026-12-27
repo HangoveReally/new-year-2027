@@ -1,9 +1,9 @@
 {
   "version": 1,
   "checked": {
-    "potato": true,
+    "potato": false,
+    "apple": false,
     "sparkling0": false,
-    "sparkling": false,
-    "apple": true
+    "sparkling": false
   }
 }
