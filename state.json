@@ -15,13 +15,13 @@
     "mozzarella": true,
     "creamcheese": true,
     "butter": true,
-    "milk": false,
+    "milk": true,
     "honey": true,
     "mayo": true,
     "spices": true,
     "skewers": true,
     "sparkling0": false,
-    "sparkling": true,
-    "juice": true
+    "sparkling": false,
+    "juice": false
   }
 }
