@@ -2,9 +2,10 @@
   "version": 1,
   "checked": {
     "shrimp": true,
+    "turkey": true,
     "fish": true,
     "duck": true,
-    "caviar": false,
+    "caviar": true,
     "potato": false,
     "apple": true,
     "eggplant": false,
@@ -21,7 +22,6 @@
     "skewers": true,
     "sparkling0": false,
     "sparkling": true,
-    "juice": true,
-    "turkey": true
+    "juice": true
   }
 }
