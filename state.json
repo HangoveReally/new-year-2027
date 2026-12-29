@@ -20,7 +20,7 @@
     "mayo": true,
     "spices": true,
     "skewers": true,
-    "sparkling0": false,
+    "sparkling0": true,
     "sparkling": false,
     "juice": false
   }
