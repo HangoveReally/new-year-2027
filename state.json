@@ -16,6 +16,7 @@
     "garlic": true,
     "orange": true,
     "mandarin": true,
+    "microgreens": true,
     "rosemary": true,
     "cheese": true,
     "mozzarella": true,
@@ -32,6 +33,6 @@
     "sparkling": true,
     "juice": true,
     "soda": true,
-    "microgreens": true
+    "lavash": true
   }
 }
