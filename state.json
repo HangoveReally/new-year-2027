@@ -12,6 +12,7 @@
     "eggplant": false,
     "garlic": true,
     "orange": true,
+    "rosemary": true,
     "cheese": true,
     "mozzarella": true,
     "creamcheese": true,
@@ -24,6 +25,6 @@
     "sparkling0": true,
     "sparkling": false,
     "juice": false,
-    "rosemary": true
+    "baguette": true
   }
 }
