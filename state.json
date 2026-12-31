@@ -12,7 +12,8 @@
     "cherry": true,
     "eggplant": false,
     "garlic": true,
-    "orange": false,
+    "orange": true,
+    "mandarin": true,
     "rosemary": true,
     "cheese": true,
     "mozzarella": true,
@@ -26,7 +27,6 @@
     "skewers": true,
     "sparkling0": true,
     "sparkling": true,
-    "juice": false,
-    "mandarin": true
+    "juice": false
   }
 }
