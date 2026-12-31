@@ -22,6 +22,7 @@
     "butter": true,
     "milk": true,
     "baguette": true,
+    "walnuts": true,
     "honey": true,
     "mayo": true,
     "spices": true,
@@ -30,6 +31,6 @@
     "sparkling": true,
     "juice": true,
     "soda": true,
-    "walnuts": true
+    "pomegranate": true
   }
 }
