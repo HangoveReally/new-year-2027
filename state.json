@@ -9,6 +9,7 @@
     "aspic": true,
     "potato": true,
     "apple": true,
+    "pomegranate": true,
     "cherry": true,
     "cucumber": true,
     "eggplant": false,
@@ -30,7 +31,6 @@
     "sparkling0": true,
     "sparkling": true,
     "juice": true,
-    "soda": true,
-    "pomegranate": true
+    "soda": true
   }
 }
